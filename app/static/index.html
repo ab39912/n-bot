@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Short, source-linked financial news and stock snapshots.">
+  <title>N-BOT · Markets in a minute</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="N-BOT home"><span>N</span>BOT</a>
+    <div class="market-status"><i></i> Financial briefing</div>
+  </header>
+
+  <main>
+    <section class="watch-section" aria-labelledby="watch-title">
+      <div class="section-head">
+        <div><p class="eyebrow">WATCHLIST</p><h2 id="watch-title">Stock snapshots</h2></div>
+        <div class="ticker-entry">
+          <form id="ticker-form">
+            <select id="ticker-market" aria-label="Stock market"><option value="US">US</option><option value="IN">India (NSE)</option></select>
+            <input id="ticker-input" aria-label="Ticker symbol" maxlength="15" placeholder="AAPL or RELIANCE" autocomplete="off">
+            <button id="ticker-add">Add</button>
+          </form>
+          <span id="ticker-status" role="status"></span>
+        </div>
+      </div>
+      <div id="watchlist" class="watchlist" aria-live="polite"></div>
+    </section>
+
+    <section class="movers-section" aria-labelledby="movers-title">
+      <div class="section-head">
+        <div><p class="eyebrow">MARKET PULSE</p><h2 id="movers-title">Top movers</h2></div>
+        <div class="filters" id="market-tabs"><button class="market-tab active" data-market="US">United States</button><button class="market-tab" data-market="IN">India</button></div>
+      </div>
+      <p class="section-note" id="pulse-note">Ranked by daily move within N-BOT’s tracked liquid large-cap universe.</p>
+      <div id="movers" class="movers-grid" aria-live="polite"><div class="loader">Loading market movers…</div></div>
+    </section>
+
+    <section class="feed-section" aria-labelledby="feed-title">
+      <div class="section-head">
+        <div><p class="eyebrow">LATEST</p><h2 id="feed-title">The briefing</h2></div>
+        <div class="filters"><button class="filter active" data-filter="all">All news</button><button class="filter" data-filter="india">India</button><button class="filter" data-filter="watchlist">My stocks</button></div>
+      </div>
+      <div id="source-warning" class="warning" hidden></div>
+      <div id="feed" class="feed" aria-live="polite"><div class="loader">Gathering the latest stories…</div></div>
+      <button id="load-more" class="load-more" hidden>Load more news</button>
+    </section>
+  </main>
+
+  <dialog id="chart-dialog" class="chart-dialog">
+    <div class="chart-modal-head">
+      <div><p class="eyebrow">PRICE HISTORY</p><h2 id="chart-title">Stock chart</h2></div>
+      <button id="chart-close" class="chart-close" aria-label="Close chart">×</button>
+    </div>
+    <div class="chart-ranges" aria-label="Chart period">
+      <button data-period="1mo">1M</button><button class="active" data-period="3mo">3M</button><button data-period="6mo">6M</button><button data-period="1y">1Y</button>
+    </div>
+    <div id="candle-chart" class="candle-chart"><div class="loader">Loading candlestick chart…</div></div>
+    <p class="chart-note">Daily OHLC prices from Yahoo Finance. Data may be delayed.</p>
+  </dialog>
+
+  <footer><span>N-BOT</span><p>Information only—not financial advice. Quotes may be delayed. Always read the original source.</p></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
